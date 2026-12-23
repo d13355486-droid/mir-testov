@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d19">
+  <title>МирТестов — Открывай. Проходи. Узнавай.</title>
+  <meta name="description" content="Интересные развлекательные и познавательные тесты.">
+
+  <style>
+    :root {
+      --bg: #100d19;
+      --surface: #191525;
+      --surface2: #211b30;
+      --purple: #a78bfa;
+      --text: #f5f2fb;
+      --muted: #aaa2b9;
+      --border: #302840;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      max-width: 1100px;
+      margin: auto;
+      padding: 22px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    .logo-icon {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--surface2);
+      color: var(--purple);
+      font-size: 23px;
+    }
+
+    nav { display: flex; gap: 20px; }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 25px auto;
+      padding: 55px 25px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: linear-gradient(120deg, #211831, #171322);
+    }
+
+    .hero h1 {
+      max-width: 650px;
+      margin: 0 0 15px;
+      font-size: clamp(32px, 6vw, 48px);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .accent { color: var(--purple); }
+
+    .search {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      margin-top: 25px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #100d19;
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .section {
+      max-width: 1100px;
+      margin: 45px auto;
+      padding: 0 18px;
+    }
+
+    .section h2 { font-size: 23px; }
+
+    .categories, .tests {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .category, .test {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .category {
+      color: var(--text);
+      text-align: left;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .category:hover, .test:hover {
+      border-color: var(--purple);
+    }
+
+    .category span {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 23px;
+    }
+
+    .test small { color: var(--purple); }
+
+    .test h3 { margin: 10px 0; }
+
+    .test p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .test button {
+      padding: 10px 15px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--surface2);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 30px 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (min-width: 700px) {
+      .categories { grid-template-columns: repeat(3, 1fr); }
+      .tests { grid-template-columns: repeat(3, 1fr); }
+      .hero { margin: 35px auto; }
+    }
+
+    @media (max-width: 600px) {
+      header { flex-wrap: wrap; }
+      nav { width: 100%; }
+      .hero { margin: 12px; padding: 35px 20px; }
+      .section { margin: 35px auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <div class="logo-icon">🌐</div>
+      МирТестов
+    </div>
+    <nav>
+      <a href="#categories">Категории</a>
+      <a href="#popular">Популярное</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Открывай. <span class="accent">Проходи.</span> Узнавай.</h1>
+      <p>Интересные тесты, неожиданные результаты и новые открытия. Найди то, что интересно именно тебе.</p>
+      <input class="search" id="search" type="search" placeholder="Найти интересный тест...">
+    </section>
+
+    <section class="section" id="categories">
+      <h2>Исследуй категории</h2>
+      <div class="categories">
+        <button class="category" data-category="personality"><span>✦</span>Личность и характер</button>
+        <button class="category" data-category="anime"><span>⚔</span>Аниме и манга</button>
+        <button class="category" data-category="games"><span>🎮</span>Игры</button>
+        <button class="category" data-category="knowledge"><span>🧠</span>Знания и интеллект</button>
+        <button class="category" data-category="fantasy"><span>✧</span>Фэнтези и фантастика</button>
+        <button class="category" data-category="relationships"><span>♡</span>Отношения</button>
+      </div>
+    </section>
+
+    <section class="section" id="popular">
+      <h2>Популярные тесты</h2>
+      <div class="tests">
+        <article class="test" data-category="personality">
+          <small>Личность и характер</small>
+          <h3>Семь смертных грехов</h3>
+          <p>Узнай, какие черты характера проявляются в тебе сильнее.</p>
+          <button onclick="alert('Скоро здесь появится полноценный тест!')">Пройти тест</button>
+        </article>
+
+        <article class="test" data-category="anime">
+          <small>Аниме и манга</small>
+          <h3>Кто ты из мира аниме?</h3>
+          <p>Найди персонажа, который ближе всего твоему характеру.</p>
+          <button onclick="alert('Скоро здесь появится полноценный тест!')">Пройти тест</button>
+        </article>
+
+        <article class="test" data-category="games">
+          <small>Игры</small>
+          <h3>Твой игровой архетип</h3>
+          <p>Какую роль ты выбираешь в игровом мире?</p>
+          <button onclick="alert('Скоро здесь появится полноценный тест!')">Пройти тест</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 МирТестов. Открывай. Проходи. Узнавай.
+  </footer>
+
+  <script>
+    const search = document.getElementById('search');
+    const tests = [...document.querySelectorAll('.test')];
+
+    search.addEventListener('input', () => {
+      const query = search.value.toLowerCase().trim();
+      tests.forEach(test => {
+        test.hidden = !test.textContent.toLowerCase().includes(query);
+      });
+    });
+
+    document.querySelectorAll('.category').forEach(button => {
+      button.addEventListener('click', () => {
+        const category = button.dataset.category;
+        tests.forEach(test => {
+          test.hidden = test.dataset.category !== category;
+        });
+        document.getElementById('popular').scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
