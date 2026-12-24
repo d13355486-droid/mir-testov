@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d19">
+  <meta name="description" content="Развлекательный тест «Семь смертных грехов». Узнай свой символический профиль качеств.">
+  <title>Семь смертных грехов — МирТестов</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#100d19; --panel:#191525; --panel2:#211b30;
+      --purple:#a78bfa; --purple2:#8b5cf6; --text:#f5f2fb;
+      --muted:#aaa2b9; --line:#342b43; --good:#b9a2ff;
+      --radius:20px;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      line-height:1.55;
+    }
+    button { font:inherit; }
+    a { color:inherit; text-decoration:none; }
+    .topbar {
+      max-width:900px; margin:auto; padding:20px 20px 12px;
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+    }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:750; letter-spacing:-.3px; }
+    .brand-mark {
+      width:38px; height:38px; border:1px solid #493966; border-radius:12px;
+      display:grid; place-items:center; color:var(--purple); background:#20182e;
+      font-size:19px;
+    }
+    .back {
+      color:var(--muted); font-size:14px; padding:9px 12px; border:1px solid var(--line);
+      border-radius:11px;
+    }
+    main { width:min(100% - 32px,760px); margin:18px auto 70px; }
+    .intro, .quiz-card, .result-card {
+      background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    }
+    .intro { padding:clamp(22px,5vw,38px); position:relative; overflow:hidden; }
+    .eyebrow {
+      color:var(--purple); text-transform:uppercase; font-size:11px;
+      letter-spacing:1.7px; font-weight:750;
+    }
+    h1 { font-size:clamp(30px,7vw,46px); line-height:1.08; letter-spacing:-1.5px; margin:13px 0 12px; }
+    .intro p { color:var(--muted); max-width:590px; margin:0; }
+    .ornament {
+      position:absolute; width:150px; height:150px; right:-34px; top:-38px;
+      border:1px solid #584476; border-radius:50%; opacity:.55;
+      box-shadow:0 0 0 17px #a78bfa08,0 0 0 36px #a78bfa06;
+      pointer-events:none;
+    }
+    .ornament:before,.ornament:after {
+      content:""; position:absolute; inset:24px; border:1px solid #725b96; transform:rotate(45deg);
+    }
+    .ornament:after { transform:rotate(0); border-radius:50%; inset:42px; }
+    .meta { display:flex; gap:9px; flex-wrap:wrap; margin-top:22px; }
+    .pill { font-size:12px; color:#d5cce4; background:#282137; border:1px solid #3b304c; padding:6px 10px; border-radius:999px; }
+    .quiz-card { margin-top:16px; padding:clamp(20px,4vw,30px); }
+    .progress-head { display:flex; justify-content:space-between; color:var(--muted); font-size:13px; margin-bottom:10px; }
+    .progress { height:6px; background:#30283b; border-radius:99px; overflow:hidden; }
+    .progress > span { display:block; height:100%; width:0; background:var(--purple); border-radius:99px; transition:width .25s ease; }
+    .question-kicker { color:var(--purple); font-size:12px; font-weight:700; margin:27px 0 8px; }
+    h2 { font-size:clamp(21px,5vw,27px); line-height:1.25; letter-spacing:-.5px; margin:0 0 19px; }
+    .answers { display:grid; gap:10px; }
+    .answer {
+      display:flex; align-items:flex-start; gap:13px; width:100%; text-align:left;
+      padding:15px 16px; color:var(--text); background:#211b30;
+      border:1px solid #382e47; border-radius:14px; cursor:pointer;
+      transition:border-color .15s,background .15s,transform .15s;
+    }
+    .answer:hover { border-color:#8065aa; background:#282038; }
+    .answer:active { transform:scale(.995); }
+    .answer.selected { border-color:var(--purple); background:#302442; }
+    .letter {
+      flex:0 0 27px; height:27px; display:grid; place-items:center; border-radius:9px;
+      background:#30283d; color:#c8b7e9; font-size:12px; font-weight:750;
+    }
+    .answer.selected .letter { background:var(--purple); color:#160f22; }
+    .answer-text { padding-top:2px; font-size:14px; line-height:1.45; }
+    .controls { display:flex; justify-content:space-between; gap:12px; margin-top:22px; }
+    .btn {
+      border:1px solid var(--line); border-radius:12px; padding:12px 17px;
+      background:#241d32; color:var(--text); font-weight:650; cursor:pointer;
+    }
+    .btn.primary { background:var(--purple); color:#170f22; border-color:var(--purple); }
+    .btn:disabled { opacity:.38; cursor:not-allowed; }
+    .note { color:var(--muted); font-size:12px; margin:17px 0 0; }
+    .hidden { display:none !important; }
+    .result-card { margin-top:16px; padding:clamp(20px,4vw,32px); }
+    .result-hero {
+      border-radius:17px; padding:23px; background:linear-gradient(135deg,#2c2140,#1d182a);
+      border:1px solid #49365f; margin:17px 0 22px;
+    }
+    .result-label { color:#c7b5e8; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:1.2px; }
+    .result-title { font-size:clamp(29px,7vw,40px); margin:8px 0; line-height:1.1; }
+    .result-sub { color:#c4b8d3; margin:0; }
+    .description { color:#ddd6e8; }
+    .section-title { font-size:19px; margin:27px 0 13px; }
+    .bars { display:grid; gap:13px; }
+    .bar-row { display:grid; gap:6px; }
+    .bar-label { display:flex; justify-content:space-between; gap:10px; font-size:13px; }
+    .bar-label span:last-child { color:var(--muted); font-variant-numeric:tabular-nums; }
+    .track { height:8px; border-radius:99px; overflow:hidden; background:#30283b; }
+    .fill { height:100%; border-radius:99px; background:var(--purple); }
+    .virtue .fill { background:#79649a; }
+    .pair-note { color:var(--muted); font-size:12px; margin-top:12px; }
+    .result-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:25px; }
+    .disclaimer { color:var(--muted); font-size:12px; border-top:1px solid var(--line); padding-top:16px; margin-top:25px; }
+    footer { color:#766d84; text-align:center; font-size:12px; padding:0 20px 30px; }
+    @media (max-width:520px) {
+      .topbar { padding:15px 16px 8px; }
+      main { width:calc(100% - 24px); margin-top:12px; }
+      .back { font-size:12px; }
+      .controls .btn { flex:1; }
+      .ornament { opacity:.3; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="МирТестов — главная">
+      <span class="brand-mark">МТ</span><span>МирТестов</span>
+    </a>
+    <a class="back" href="index.html">← На главную</a>
+  </header>
+
+  <main>
+    <section class="intro" id="intro">
+      <div class="ornament" aria-hidden="true"></div>
+      <div class="eyebrow">Личность и характер · 15 вопросов</div>
+      <h1>Семь <span style="color:var(--purple)">смертных</span> грехов</h1>
+      <p>Посмотри на свои привычные реакции и решения с неожиданной стороны. В конце ты увидишь символический профиль семи качеств и их противоположностей.</p>
+      <div class="meta">
+        <span class="pill">Без регистрации</span>
+        <span class="pill">Около 3–5 минут</span>
+        <span class="pill">Развлекательный тест</span>
+      </div>
+    </section>
+
+    <section class="quiz-card" id="quiz">
+      <div class="progress-head"><span id="question-count">Вопрос 1 из 15</span><span id="progress-percent">7%</span></div>
+      <div class="progress" role="progressbar" aria-label="Прогресс теста" aria-valuemin="0" aria-valuemax="100" aria-valuenow="7" id="progress"><span id="progress-fill"></span></div>
+      <div class="question-kicker">ВЫБЕРИ ОТВЕТ, КОТОРЫЙ БЛИЖЕ ТЕБЕ</div>
+      <h2 id="question-text"></h2>
+      <div class="answers" id="answers"></div>
+      <div class="controls">
+        <button class="btn" id="prev" type="button" disabled>← Назад</button>
+        <button class="btn primary" id="next" type="button" disabled>Далее →</button>
+      </div>
+      <p class="note">Здесь нет правильных или неправильных ответов. Для каждого утверждения выбери степень согласия — от «Нет» до «Да».</p>
+    </section>
+
+    <section class="result-card hidden" id="result" aria-live="polite">
+      <div class="eyebrow">ТВОЙ РЕЗУЛЬТАТ</div>
+      <div class="result-hero">
+        <div class="result-label">Самая выраженная символическая черта</div>
+        <h2 class="result-title" id="dominant-title"></h2>
+        <p class="result-sub" id="dominant-sub"></p>
+      </div>
+      <p class="description" id="result-description"></p>
+      <h3 class="section-title">Твой профиль семи качеств</h3>
+      <div class="bars" id="sin-bars"></div>
+      <h3 class="section-title">Противоположные добродетели</h3>
+      <div class="bars virtue" id="virtue-bars"></div>
+      <p class="pair-note">Показатели отражают распределение выбранных ответов внутри этого теста, а не объективную оценку личности.</p>
+      <div class="result-actions">
+        <button class="btn primary" id="share" type="button">Поделиться результатом</button>
+        <button class="btn" id="retry" type="button">Пройти ещё раз</button>
+        <a class="btn" href="index.html">Другие тесты</a>
+      </div>
+      <p class="disclaimer">Это авторский развлекательный тест, а не психологическая, медицинская или религиозная диагностика. Его результат не определяет характер или ценность человека.</p>
+    </section>
+  </main>
+
+  <footer>© 2026 МирТестов · Открывай. Проходи. Узнавай.</footer>
+
+<script>
+const traits = [
+  {id:"pride", sin:"Гордыня", virtue:"Смирение", title:"Самостоятельность и признание", desc:"Тебе важно чувствовать, что твои усилия замечают, а решения имеют вес. Сильная сторона этой черты — уверенность и способность брать ответственность. Её противоположность напоминает: чужой опыт и помощь не уменьшают твою ценность."},
+  {id:"greed", sin:"Алчность", virtue:"Милосердие", title:"Стремление к большему", desc:"Ты можешь ценить надёжность, ресурсы и возможность влиять на собственное будущее. В здоровом проявлении это бережливость и целеустремлённость. Милосердие помогает помнить о балансе между личными целями и потребностями других."},
+  {id:"lust", sin:"Похоть", virtue:"Целомудрие", title:"Сила желаний и близости", desc:"Для тебя могут быть важны яркие чувства, притяжение и эмоциональная близость. Эта энергия помогает быть открытым своим желаниям. Осознанность и уважение границ помогают направлять её бережно — к себе и другим."},
+  {id:"envy", sin:"Зависть", virtue:"Благодарность", title:"Чуткость к чужим достижениям", desc:"Ты замечаешь, чего достигли окружающие, и можешь остро сравнивать это со своим путём. В этом есть потенциал амбиций и стремления расти. Благодарность помогает видеть собственный прогресс, не обесценивая чужой."},
+  {id:"gluttony", sin:"Чревоугодие", virtue:"Умеренность", title:"Тяга к удовольствиям", desc:"Тебе может нравиться насыщенная жизнь, комфорт и возможность наслаждаться моментом. Это помогает замечать приятное и радоваться простым вещам. Умеренность позволяет получать удовольствие, сохраняя свободу выбора."},
+  {id:"wrath", sin:"Гнев", virtue:"Терпение", title:"Сильная реакция на несправедливость", desc:"Ты можешь остро реагировать, когда нарушают границы или поступают нечестно. Такая энергия помогает защищать важное и не оставаться равнодушным. Терпение даёт время выбрать действие, которое действительно приведёт к нужному результату."},
+  {id:"sloth", sin:"Уныние", virtue:"Трудолюбие", title:"Потребность в передышке", desc:"Иногда тебе может быть трудно включаться в дела без ясной цели или внутреннего ресурса. Это не делает тебя ленивым: пауза бывает необходима. Трудолюбие здесь — не бесконечная гонка, а маленькие последовательные шаги."}
+];
+
+const scale = [
+  "Нет",
+  "Скорее нет",
+  "Нейтрально",
+  "Скорее да",
+  "Да"
+];
+
+const questions = [
+  {q:"Мне важно, чтобы окружающие замечали мои достижения.", trait:"pride"},
+  {q:"Мне бывает трудно признать ошибку, особенно перед другими людьми.", trait:"pride"},
+  {q:"Я часто хочу доказать, что способен на большее, чем от меня ожидают.", trait:"pride"},
+
+  {q:"Мне спокойнее, когда у меня есть запас денег и ресурсов на будущее.", trait:"greed"},
+  {q:"Мне сложно отказаться от возможности получить дополнительную выгоду.", trait:"greed"},
+
+  {q:"Я часто руководствуюсь сильным влечением и яркими желаниями.", trait:"lust"},
+  {q:"Эмоциональная и физическая близость играет важную роль в моей жизни.", trait:"lust"},
+
+  {q:"Мне трудно не сравнивать свои успехи с достижениями других людей.", trait:"envy"},
+  {q:"Чужие возможности иногда заставляют меня думать, что мне досталось меньше.", trait:"envy"},
+
+  {q:"Мне бывает сложно остановиться, когда я получаю удовольствие от еды, покупок или развлечений.", trait:"gluttony"},
+  {q:"Я часто выбираю приятное сейчас, даже если понимаю, что лучше было бы проявить умеренность.", trait:"gluttony"},
+
+  {q:"Когда я сталкиваюсь с несправедливостью, мне трудно сдержать раздражение.", trait:"wrath"},
+  {q:"Если кто-то нарушает мои границы, я обычно реагирую резко.", trait:"wrath"},
+
+  {q:"Мне бывает трудно начать дело, даже когда я понимаю, что оно важно.", trait:"sloth"},
+  {q:"Я часто откладываю задачи ради отдыха или более приятных занятий.", trait:"sloth"}
+];
+
+const virtueMap = {
+  pride:"humility", greed:"mercy", lust:"chastity", envy:"gratitude",
+  gluttony:"moderation", wrath:"patience", sloth:"diligence"
+};
+const virtueNames = {
+  humility:"Смирение", mercy:"Милосердие", chastity:"Целомудрие",
+  gratitude:"Благодарность", moderation:"Умеренность",
+  patience:"Терпение", diligence:"Трудолюбие"
+};
+const virtueDescriptions = {
+  pride:"Смирение", greed:"Милосердие", lust:"Целомудрие",
+  envy:"Благодарность", gluttony:"Умеренность", wrath:"Терпение", sloth:"Трудолюбие"
+};
+
+let current = 0;
+const selected = Array(questions.length).fill(null);
+const letters = ["А","Б","В","Г"];
+const quiz = document.getElementById("quiz");
+const result = document.getElementById("result");
+const qText = document.getElementById("question-text");
+const answersEl = document.getElementById("answers");
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+
+function renderQuestion() {
+  const item = questions[current];
+  qText.textContent = item.q;
+  document.getElementById("question-count").textContent = `Вопрос ${current + 1} из ${questions.length}`;
+  const percent = Math.round(((current + 1) / questions.length) * 100);
+  document.getElementById("progress-percent").textContent = `${percent}%`;
+  document.getElementById("progress-fill").style.width = `${percent}%`;
+  document.getElementById("progress").setAttribute("aria-valuenow", percent);
+  answersEl.innerHTML = "";
+  scale.forEach((label, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "answer" + (selected[current] === index ? " selected" : "");
+    button.setAttribute("aria-pressed", selected[current] === index ? "true" : "false");
+    const letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = String(index + 1);
+    const text = document.createElement("span");
+    text.className = "answer-text";
+    text.textContent = label;
+    button.append(letter, text);
+    button.addEventListener("click", () => {
+      selected[current] = index;
+      renderQuestion();
+    });
+    answersEl.append(button);
+  });
+  prevBtn.disabled = current === 0;
+  nextBtn.disabled = selected[current] === null;
+  nextBtn.textContent = current === questions.length - 1 ? "Показать результат →" : "Далее →";
+}
+prevBtn.addEventListener("click", () => {
+  if (current > 0) { current--; renderQuestion(); }
+});
+nextBtn.addEventListener("click", () => {
+  if (selected[current] === null) return;
+  if (current < questions.length - 1) { current++; renderQuestion(); }
+  else showResult();
+});
+
+function showResult() {
+  const rawScores = Object.fromEntries(traits.map(t => [t.id, []]));
+  selected.forEach((choice, index) => {
+    rawScores[questions[index].trait].push(choice + 1);
+  });
+  // Для каждого качества берём средний ответ и переводим шкалу 1–5 в диапазон 0–100.
+  const scores = Object.fromEntries(traits.map(t => {
+    const values = rawScores[t.id];
+    const average = values.reduce((sum, value) => sum + value, 0) / values.length;
+    return [t.id, Math.round((average - 1) * 25)];
+  }));
+  const ranked = [...traits].sort((a,b) => scores[b.id] - scores[a.id]);
+  const top = ranked[0];
+  const second = ranked[1];
+  document.getElementById("dominant-title").textContent = top.sin;
+  document.getElementById("dominant-sub").textContent = `${top.title} · противоположная добродетель: ${top.virtue}`;
+  document.getElementById("result-description").textContent =
+    `${top.desc} В твоих ответах чаще всего проявилась тема «${top.sin.toLowerCase()}». Рядом с ней заметна тема «${second.sin.toLowerCase()}» — результат не сводится к одной черте.`;
+  const sinBars = document.getElementById("sin-bars");
+  const virtueBars = document.getElementById("virtue-bars");
+  sinBars.innerHTML = "";
+  virtueBars.innerHTML = "";
+  traits.forEach(t => {
+    const value = scores[t.id];
+    const virtueValue = 100 - value;
+    sinBars.append(makeBar(t.sin, value));
+    virtueBars.append(makeBar(t.virtue, virtueValue));
+  });
+  quiz.classList.add("hidden");
+  document.getElementById("intro").classList.add("hidden");
+  result.classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+  document.title = `Твой результат: ${top.sin} — МирТестов`;
+  window.resultSummary = `Мой результат в тесте «Семь смертных грехов» на МирТестов: ${top.sin}. ${top.title}.`;
+}
+function makeBar(label, value) {
+  const row = document.createElement("div");
+  row.className = "bar-row";
+  const labelRow = document.createElement("div");
+  labelRow.className = "bar-label";
+  const name = document.createElement("span"); name.textContent = label;
+  const number = document.createElement("span"); number.textContent = `${value}%`;
+  labelRow.append(name, number);
+  const track = document.createElement("div"); track.className = "track";
+  const fill = document.createElement("div"); fill.className = "fill"; fill.style.width = `${value}%`;
+  track.append(fill); row.append(labelRow, track);
+  return row;
+}
+document.getElementById("retry").addEventListener("click", () => {
+  current = 0; selected.fill(null);
+  result.classList.add("hidden");
+  document.getElementById("intro").classList.remove("hidden");
+  quiz.classList.remove("hidden");
+  document.title = "Семь смертных грехов — МирТестов";
+  renderQuestion();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("share").addEventListener("click", async () => {
+  const text = window.resultSummary || "Я прошёл тест «Семь смертных грехов» на МирТестов!";
+  const data = {title:"Мой результат — МирТестов", text, url:location.href};
+  try {
+    if (navigator.share) await navigator.share(data);
+    else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(`${text} ${location.href}`);
+      alert("Текст результата и ссылка скопированы.");
+    } else {
+      prompt("Скопируй результат и ссылку:", `${text} ${location.href}`);
+    }
+  } catch (e) {
+    if (e.name !== "AbortError") alert("Не удалось открыть меню отправки. Попробуй скопировать ссылку из адресной строки.");
+  }
+});
+renderQuestion();
+</script>
+</body>
+</html>
